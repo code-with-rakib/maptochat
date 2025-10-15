@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Fullscreen with Animation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    /* Small clickable image */
+    .clickable-img {
+      width: 300px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .clickable-img:hover {
+      opacity: 0.8;
+    }
+
+    /* Fullscreen overlay */
+    .fullscreen-overlay {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Fullscreen image */
+    .fullscreen-overlay img {
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    /* Close button */
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.2);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes zoomOut {
+      from {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      to {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Click the image to open full screen</h2>
+
+  <img src="map2chat.jpg" class="clickable-img" alt="Sample Image" id="myImage">
+
+  <!-- Fullscreen overlay -->
+  <div class="fullscreen-overlay" id="overlay">
+    <span class="close-btn" id="closeBtn">&times;</span>
+    <img src="" id="fullscreenImg" alt="Full Screen">
+  </div>
+
+  <script>
+    const img = document.getElementById('myImage');
+    const overlay = document.getElementById('overlay');
+    const fullscreenImg = document.getElementById('fullscreenImg');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // Open fullscreen with animation
+    img.onclick = function () {
+      fullscreenImg.src = this.src;
+      overlay.style.display = 'flex';
+      overlay.style.animation = 'fadeIn 0.4s forwards';
+      fullscreenImg.style.animation = 'zoomIn 0.4s forwards';
+    }
+
+    // Close fullscreen with animation
+    function closeOverlay() {
+      overlay.style.animation = 'fadeOut 0.4s forwards';
+      fullscreenImg.style.animation = 'zoomOut 0.4s forwards';
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 400);
+    }
+
+    closeBtn.onclick = closeOverlay;
+
+    overlay.onclick = function (e) {
+      if (e.target === overlay) closeOverlay();
+    }
+  </script>
+
+</body>
+
+</html>

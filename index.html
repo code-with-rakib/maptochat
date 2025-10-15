@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ম্যাপ টু চ্যাট - গুগল ম্যাপস থেকে সরাসরি হোয়াটসঅ্যাপ যোগাযোগ</title>
+  <!-- Using a simple icon font for the chat/map symbols -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <meta name="description"
+    content="ম্যাপ টু চ্যাট এক্সটেনশন দিয়ে গুগল ম্যাপস থেকে সরাসরি হোয়াটসঅ্যাপে ব্যবসার সাথে যোগাযোগ করুন। দ্রুত, সহজ এবং বিনামূল্যে!">
+  <meta name="keywords"
+    content="Map to Chat, Google Maps, WhatsApp, Business Communication, Chrome Extension, Click to Chat, Contact Business, Save Time, Instant Messaging,map2chat, map2chat extension, map2chat chrome extension, map to chat extension, map to chat chrome extension">
+  <meta name="author" content="মো: রাকিব হাসান Md. Rakib Hasan">
+  <link rel="icon" href="icons.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons.png">
+  <meta name="theme-color" content="#22426B">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="ম্যাপ টু চ্যাট - গুগল ম্যাপস থেকে সরাসরি হোয়াটসঅ্যাপ যোগাযোগ">
+  <meta property="og:description"
+    content="ম্যাপ টু চ্যাট এক্সটেনশন দিয়ে গুগল ম্যাপস থেকে সরাসরি হোয়াটসঅ্যাপে ব্যবসার সাথে যোগাযোগ করুন। দ্রুত, সহজ এবং বিনামূল্যে!">
+  <meta property="og:image" content="map2chat.jpg">
+  <meta property="og:url" content="https://map2chat.example.com">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ম্যাপ টু চ্যাট - গুগল ম্যাপস থেকে সরাসরি হোয়াটসঅ্যাপ যোগাযোগ">
+</head>
+
+<body>
+
+  <!-- 1. Header (Navigation & CTA) -->
+  <header class="fixed-header">
+    <div class="container nav-content">
+      <div class="logo">
+        <!-- Logo Image Placeholder -->
+        <a href="index.html">
+          <img src="map2chat Logo.png" alt="ম্যাপটুচ্যাট লোগো" class="logo-img">
+        </a>
+      </div>
+      <nav>
+        <a href="#home">হোম</a>
+        <a href="#features">বৈশিষ্ট্য</a>
+        <a href="#download">ডাউনলোড</a>
+        <a href="#support">সমর্থন</a>
+      </nav>
+      <button class="cta-button primary-cta install-btn" onclick="trackDownload('Header')">এক্সটেনশন ইনস্টল
+        করুন</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section (First Impression & Key Value) -->
+    <section id="home" class="hero-section">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1 class="slide-up">তাত্ক্ষণিকভাবে চ্যাট করুন। নির্বিঘ্নে ম্যাপ ব্যবহার করুন।</h1>
+          <p class="subtitle slide-up">**গুগল ম্যাপস** থেকে সরাসরি **হোয়াটসঅ্যাপে** যেকোনো ব্যবসার সাথে যোগাযোগের
+            দ্রুততম উপায়।</p>
+          <p class="feature-callout slide-up">✅ সেকেন্ডে ক্লিক-টু-চ্যাট। কোনো নম্বর সেভ করার প্রয়োজন নেই।</p>
+
+          <button class="cta-button primary-cta hero-cta slide-up" onclick="trackDownload('Hero')">
+            ম্যাপ টু চ্যাট ইনস্টল করুন - এটি বিনামূল্যে
+          </button>
+          <p class="trust-text slide-up">৫,০০০+ ব্যবহারকারী তাদের ব্যবসায়িক যোগাযোগকে সুগম করছেন।</p>
+        </div>
+        <div class="hero-image">
+          <!-- Placeholder Image for Extension Mockup -->
+          <img src="map2chat.jpg" alt="ম্যাপ টু চ্যাট এক্সটেনশন মকআপ" class="mockup-image clickable-img" id="myImage">
+        </div>
+      </div>
+    </section>
+
+    <!-- Fullscreen overlay -->
+    <div class="fullscreen-overlay" id="overlay">
+      <span class="close-btn" id="closeBtn">&times;</span>
+      <img src="" id="fullscreenImg" alt="Full Screen">
+    </div>
+
+    <!-- 3. How It Works (Clarity & Ease of Use) -->
+    <section id="features" class="how-it-works-section">
+      <div class="container">
+        <h2 class="section-title">৩টি সহজ ধাপে ব্যবসার সাথে যোগাযোগ করুন</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <i class="fas fa-map-marker-alt step-icon"></i>
+            <h3>১. একটি ব্যবসা খুঁজুন</h3>
+            <p>গুগল ম্যাপসে স্বাভাবিকভাবে যেকোনো অবস্থান বা পরিষেবা অনুসন্ধান করুন।</p>
+          </div>
+          <div class="step-card">
+            <i class="fas fa-hand-pointer step-icon"></i>
+            <h3>২. বাটনটি দেখুন</h3>
+            <p>ব্যবসার বিবরণ প্যানেলে স্বয়ংক্রিয়ভাবে একটি নতুন, সবুজ 'এখনই চ্যাট করুন' বাটন দেখা যাবে।</p>
+          </div>
+          <div class="step-card">
+            <i class="fab fa-whatsapp step-icon"></i>
+            <h3>৩. ক্লিক করুন ও চ্যাট করুন!</h3>
+            <p>ব্যবসার নম্বর পূর্ব-পূরণ করা একটি নতুন হোয়াটসঅ্যাপ চ্যাট ট্যাব খুলতে বাটনটিতে ক্লিক করুন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Conversion Lock (Final CTA) -->
+    <section id="download" class="final-cta-section">
+      <div class="container">
+        <h2 class="slide-up">যোগাযোগ ফর্মটি এড়িয়ে যেতে প্রস্তুত?</h2>
+        <p class="slide-up">নম্বর সেভ করে সময় নষ্ট করা বন্ধ করুন। আজই সরাসরি চ্যাট অ্যাক্সেস পান। এটি শতভাগ বিনামূল্যে।
+        </p>
+
+        <img src="img.jpg" class="banner-image" alt="ম্যাপ টু চ্যাট ব্যানার" srcset="">
+        <button class="cta-button primary-cta final-cta slide-up" onclick="trackDownload('Footer')">
+          ক্রোমের জন্য ম্যাপ টু চ্যাট ডাউনলোড করুন
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. Developer Box -->
+    <section id="developer-info" class="developer-section">
+      <div class="container developer-content slide-up">
+        <div class="developer-photo-box">
+          <!-- Placeholder Image for Developer Photo -->
+          <img src="Rakib Hasan Developer.png" alt="ডেভেলপার মো: রাকিব হাসান" class="developer-photo">
+        </div>
+        <div class="developer-details">
+          <h3>ডেভেলপারদের জন্য একজন ডেভেলপারের আবেগ দিয়ে তৈরি।</h3>
+          <p class="developer-name">রাকিব হাসান</p>
+          <p>ম্যাপ টু চ্যাট গর্বের সাথে রাকিব দ্বারা ডেভেলপ করা হয়েছে, যা সময় বাঁচায় এমন সহজ, কার্যকর ওয়েব ইউটিলিটিজের
+            উপর গুরুত্ব দেয়।</p>
+          <a href="https://codewithrakib.com" target="_blank" class="website-link">
+            <i class="fas fa-globe"></i> codewithrakib.com ভিজিট করুন
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; ২০২৫ ম্যাপ টু চ্যাট। সর্বস্বত্ব সংরক্ষিত। | <a href="https://www.facebook.com/codewithrakibhasan"
+          target="_blank">যোগাযোগ</a></p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Simple conversion tracking function
+     */
+    function trackDownload(location) {
+      console.log(`[CONVERSION TRACKING]: Primary CTA clicked from ${location}.`);
+
+      // Open GitHub link in a new tab
+      window.open("https://github.com/code-with-rakib/map2chat", "_blank");
+    }
+
+    //img
+    const img = document.getElementById('myImage');
+    const overlay = document.getElementById('overlay');
+    const fullscreenImg = document.getElementById('fullscreenImg');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // Open fullscreen with animation
+    img.onclick = function () {
+      fullscreenImg.src = this.src;
+      overlay.style.display = 'flex';
+      overlay.style.animation = 'fadeIn 0.4s forwards';
+      fullscreenImg.style.animation = 'zoomIn 0.4s forwards';
+    }
+
+    // Close fullscreen with animation
+    function closeOverlay() {
+      overlay.style.animation = 'fadeOut 0.4s forwards';
+      fullscreenImg.style.animation = 'zoomOut 0.4s forwards';
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 400);
+    }
+
+    closeBtn.onclick = closeOverlay;
+
+    overlay.onclick = function (e) {
+      if (e.target === overlay) closeOverlay();
+    }
+
+
+  </script>
+
+
+</body>
+
+</html>
